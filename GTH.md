@@ -18,7 +18,7 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 ## （1）参考时钟：
 数据经8B/10B编码后,进入一个发送FIFO,这是PMA子层和PCS子层两个时钟域的时钟隔离，解决两者时钟速率匹配和相位差异的问题.
 引用自High-Speed Serial I/O Made Simple
-> 大部分SERDES有clock correction 选项,clock correction包括一个独特的符号或序列(data stream中别的地方都没有的).clock correction从data stream的downstream对齐.这就很容易通过保留一个k-character或特定的k-character对,或者data characters作为clock correction序列.(为什么?)
+> 大部分SERDES有clock correction 选项,clock correction包括一个独特的符号或序列(data stream中别的地方都没有的).clock correction从data stream的downstream对齐.这就很容易通过保留一个k-character或特定的k-character对,或者data characters作为clock correction序列.(为什么?) <
 参考时钟可以从(Q(n–1))下面的quad通过GTNORTHREFCLK得到，或者(Q(n+1))上面的quad通过GTSOUTHREFCLK得到。
 ## （2）时钟和数据恢复器（CDR）：
 如果没有数据存在，时钟数据恢复器（CDR）电路会自动锁相到参考时钟上。如果有数据，则恢复电路会自动同步锁相到输入数据上。
