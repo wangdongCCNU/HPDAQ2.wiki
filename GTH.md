@@ -35,7 +35,14 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 如果没有数据存在，时钟数据恢复器（CDR）电路会自动锁相到参考时钟上。如果有数据，则恢复电路会自动同步锁相到输入数据上。
 ## （3）发送器：
 ### 1）FPGA发送接口：
-发送接口可发送1、2或4个数据字符到发送器，每个字符都是8比特或10比特位宽。当选择8比特位宽时，多出的两比特就变成8B/10B编码器的控制信号。
+FPGA TX接口是数据从FPGA传到GTH的接口。在TXUSRCLK2时钟的上升沿向TXDATA端口写入数据。端口的宽度可以配置为两个，四个，或八个字节宽。端口的实际宽度取决于tx_data_width和tx_int_datawidth属性和tx8b10ben端口设置。端口宽度可以是16，20，32，40，64和80位。并行时钟速率（txusrclk2）由TX线率，txdata端口的宽度，和是否启用了8B/10B编码确定。另一个并行时钟（txusrclk）必须由内部PCS提供。
+ TXUSRCLK and TXUSRCLK2：
+FPGA TX interface 有两个并行时钟：TXUSRCLK和TXUSRCLK2。TXUSRCLK是GTH中PCS逻辑的内部时钟TXUSRCLK is the internal clock for the PCS logic in the GTX/GTH transceiver transmitter.TXUSRCLK需要的速率取决于GTHE2_CHANNEL的datapath width和GTH发送器中发送端的line rate。TXUSRCLK rate=Line Rate/Datapath Width.
+TXUSRCLK2是所有进入TX的信号的主同步时钟（main synchronization clock）。大多数信号进入发送端，在TXUSRCLK2的上升沿采样。TXUSRCLK2和TXUSRCLK有固定的关系，这个数值关系取决于TX_DATA_WIDTH 和TX_INT_DATAWIDTH的设置.
+
+ TXUSRCLK和TXUSRCLK2关系
+TXUSRCLK和TXUSRCLK2必须是上升沿对齐的，偏差越小越好。因此，应该用低偏移时钟源low-skew clock resources（BUFGs和BUFRs）来驱动TXUSRCLK和TXUSRCLK2。
+即使TXUSRCLK、TXUSRCLK2和GTX的参考时钟运行在不同的时钟频率，必须保证三者必须使用同源时钟。也就是说， TXUSRCLK和TXUSRCLK2必须是参考时钟的分频或者倍频。
 ### 2）8B/10B编码器：
 8B/10B编码器是一个可选的硬件组件，意味着它可以被旁路掉。编码器在K-字符（单比特）后读入8个数据比特，由这9个比特数据生成10比特编码输出。当K-字符为高时，数据将被编码成8B/10B码中可用的12个K-字符组合中的1个；当K-字符为低时，8比特数据将被标准编码。 
 ### 3）不均匀性控制：
