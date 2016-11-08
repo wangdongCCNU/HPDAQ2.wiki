@@ -26,9 +26,15 @@ C，若 (app-wdf-rdy == 0) ,返回START状态。
 6.	READ状态：
 判断：
 若( app-rdy == 1)，app-en  <= 1 ; app-cmd<= 3'd1，app-rd-data-valid <= 1；app-addr <=上面写入的地址。观察app-rd-data上面的数据是不是写入的数据。进入STOP状态。
-7.	STOP状态：死循环。
+7.	STOP状态：进入START状态。
 
 ###4.Problem
 
 1. [IP timing constraints error](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/DDR3_P3.png)
 2. [Debug problem](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/DDR3_P4.png)
+
+###5.init-calib-complete问题
+
+- 刚开始生成IP核时，只是对引脚做了一些约束，没有对时序，布局布线做约束。导致生成的IP核初始化引脚一直拉不高。后来把xilinx mig提供的xdc文件导入生成的IP核中，通过了综合，实现以及比特流生成。初始化引脚也拉高了，IP核能够正常工作。不过现在依旧有一些疑惑，写的时序还有一些问题，每次要读写的时候app_rdy引脚提前就拉低，然后拉高，错过了时序，导致数据没办法读写。下一步是想办法修改状态机控制，使得整个控制过程满足时序要求，能够满足时序要求，能够正常读写。
+
+- [sequence chart](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/DDR3_P5.png) 
