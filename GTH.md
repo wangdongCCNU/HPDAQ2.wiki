@@ -16,10 +16,19 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 
 # Rocket IO硬核模块说明
 ## （1）参考时钟：
-数据经8B/10B编码后,进入一个发送FIFO,这是PMA子层和PCS子层两个时钟域的时钟隔离，解决两者时钟速率匹配和相位差异的问题.
 引用自High-Speed Serial I/O Made Simple
-> 大部分SERDES有clock correction 选项,clock correction包括一个独特的符号或序列(data stream中别的地方都没有的).clock correction从data stream的downstream对齐.这就很容易通过保留一个k-character或特定的k-character对,或者data characters作为clock correction序列. clock correction通过监测接收FIFO 实现.如果FIFO接近满,它就会寻找下一个clock correction序列,并不把当前数据序列写进FIFO(dropped Conversely).如果FIFO 接近空,当下一次clock correction序列被发现是会被两次写入FIFO(repeating).
 
+> 在7系列FPGA GTX / GTH收发器提供不同的参考时钟输入选项。时钟选择和可用性是类似的Virtex-6 FPGA GTX / GTH收发器，但参考时钟选择架构支持的LC谐振（或QPLL）和环形振荡器（或CPLL）基于锁相环。
+> 一个Quad,包含一组四个GTXE2_CHANNEL/GTHE2_CHANNEL primitives，一个GTXE2_COMMON/GTHE2_COMMON primitive，两个专用的外部参考时钟引脚对，和专用参考时钟routing。每个收发器中,GTXE2_CHANNEL/GTHE2_CHANNEL primitive必须被实例化。如果是QPLL需要的GTXE2_COMMON/GTHE2_COMMON 原始也必须被实例化。
+> 在一般情况下，一个Quad（Q（N））的参考时钟也可以从下面的Quad（Q（n–1））通过GTNORTHREFCLK或从Quad 以上（q（n + 1））通过GTSOUTREFCLK。对于支持SSI技术的设备,参考时钟过GTNORTHREFCLK和GTSOUTREFCLK共享的端口被限制在自己的super logic region (SLR)
+> 参考时钟的特点有:
+> Clock routing for north and south bound clocks.
+> Flexible clock inputs available for the QPLL or CPLL.
+> Static or dynamic selection of the reference clock for the QPLL or CPLL.
+
+对于一个Quad,每个Quad有两个外部差分参考时钟源,其中一个Quad的时钟结构如图.
+其中红色方框部分是两个差分参考时钟输入.外部参考时钟的输入需经过IBUFDS_GTE2 primitive之后才能使用.绿框部分是从上或者下面的Quad的参考时钟的到的.参考时钟源经过一个distribution之后,进入QPLL,CPLL.对于一个GTH Channel来说,可以选择QPLL(线速率更高)或者CPLL.二者的区别是支持的线速率不同.QPLL和CPLL的详细结构如图.QPLLREFCLKSEL port用于多个参考时钟源.通常是用一路参考时钟.CPLL类似.
+外部参考时钟模型如图所示.每个Quad有两个差分参考时钟输入可以连接外部时钟源.可以选择输入到GTXE2_COMMON/GTHE2_COMMON或者GTXE2_CHANNEL/GTHE2_CHANNEL primitive.
 
 参考时钟可以从(Q(n–1))下面的quad通过GTNORTHREFCLK得到，或者(Q(n+1))上面的quad通过GTSOUTHREFCLK得到。
 ## （2）时钟和数据恢复器（CDR）：
