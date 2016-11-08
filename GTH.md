@@ -38,7 +38,7 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 FPGA TX接口是数据从FPGA传到GTH的接口。在TXUSRCLK2时钟的上升沿向TXDATA端口写入数据。端口的宽度可以配置为两个，四个，或八个字节宽。端口的实际宽度取决于tx_data_width和tx_int_datawidth属性和tx8b10ben端口设置。端口宽度可以是16，20，32，40，64和80位。并行时钟速率（txusrclk2）由TX线率，txdata端口的宽度，和是否启用了8B/10B编码确定。另一个并行时钟（txusrclk）必须由内部PCS提供。
  
  TXUSRCLK and TXUSRCLK2：
-FPGA TX interface 有两个并行时钟：TXUSRCLK和TXUSRCLK2。TXUSRCLK是GTH中PCS逻辑的内部时钟TXUSRCLK is the internal clock for the PCS logic in the GTX/GTH transceiver transmitter.TXUSRCLK需要的速率取决于GTHE2_CHANNEL的datapath width和GTH发送器中发送端的line rate。TXUSRCLK rate=Line Rate/Datapath Width.
+FPGA TX interface 有两个并行时钟：TXUSRCLK和TXUSRCLK2。TXUSRCLK是GTH中PCS逻辑的内部时钟TXUSRCLK （is the internal clock for the PCS logic in the GTX/GTH transceiver transmitter）.TXUSRCLK需要的速率取决于GTHE2_CHANNEL的datapath width和GTH发送器中发送端的line rate。TXUSRCLK rate=Line Rate/Datapath Width.
 TXUSRCLK2是所有进入TX的信号的主同步时钟（main synchronization clock）。大多数信号进入发送端，在TXUSRCLK2的上升沿采样。TXUSRCLK2和TXUSRCLK有固定的关系，这个数值关系取决于TX_DATA_WIDTH 和TX_INT_DATAWIDTH的设置.
 
 ![TXUSRCLK2和TXUSRCLK的关系](https://github.com/wangdongCCNU/HPDAQ2/pull/1/files#diff-437a05a485512fc5c1874c99ae12ddd0)
@@ -81,3 +81,6 @@ Rocket I/O收发器支持固定的32比特CRC校验算法，其编码公式为�
 
 ## （8）复位模块：
 Rocket I/O模块的复位引脚分为发送复位和接收复位两部分。由于DCM在输出时钟锁定之前处于不稳定状态，不能用作内部逻辑电路时钟，所以要在DCM模块锁定后，再经过适当延迟才能将片内逻辑复位。 发送部分的复位主要包括TXPMARESET和TXPCSRESET，接收部分的复位主要包括RXPMARESET 和RXPCSRESET。TXPMARESET复位用于复位PMA和重新初始化PMA 功能。其引脚电平为高时，复位PLL控制逻辑和内部的PMA分频器，同时也使发送器PLL LOCK信号为低并且迫使TX PLL进行校验。TXPMARESET引脚的高电平至少要持续3个USRCLK时钟周期。当TXPCSRESET引脚电平为高时，TX PCS模块被复位。TX PCS模块包括：TX Fabric接口，8B/10B编码器，10GBASER编码器，TX缓冲器，64B/66B扰码器和10GBASER自适应同步器。TXPCSRESET复位与TXPMARESET 复位是相互独立，互不影响的。Rocket I/O模块要求复位输入至少保持两个USRCLK时钟周期，才能完成FIFO的初始化。 
+
+参考文献：
+**7 Series FPGAs GTX/GTH Transceivers User Guide **
