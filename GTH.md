@@ -34,7 +34,8 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 ## （2）时钟和数据恢复器（CDR）：
 CDR电路位于接收端，它从GTH收发器输入数据流提取恢复时钟和数据。GTH收发器采用phase rotator CDR结构。外部数据进来之后经过均衡器，紧接着均衡器出来的数据就进入时钟数据恢复电路。
 从DFE进来的数据分别被边缘采样器和数据采样器捕获，然后CDR状态机根据两者决定数据流的相位（检测该数据与PLL时钟的关系）并反馈控制相位内插器（PI phase interpolation），当数据采样器的位置位于眼图中央的时候边缘采样器锁定到数据流的传输域。其中CPLL或者QPLL为相位内插器提供基础时钟，使CDR状态机能很好进行相位控制。
-![CDR Details]( HPDAQ2/CDR Detail.png )
+[ HPDAQ2/CDR Detail.png](CDR Detail)
+
 如果没有数据存在，时钟数据恢复器（CDR）电路会自动锁相到参考时钟上。如果有数据，则恢复电路会自动同步锁相到输入数据上。
 ## （3）发送器：
 ### 1）FPGA发送接口：
@@ -66,7 +67,7 @@ TXUSRCLK和TXUSRCLK2必须是上升沿对齐的，偏差越小越好。因此，
 发送FIFO的长度为4，可通过配置旁路掉。只要当信号TXUSRCLK锁频到参考时钟REFCLK上，就可以使用FIFO，允许1个时钟周期的相位差。
 
 发送端FIFO 连接着两个clock domain XCLK和TXUSRCLK，发送端的PCS子层内部包含两个clock domain。为了传输数据 XCLK和TXUSRCLK的速率必须是匹配的，相位差也要消除。 
-![TX Clock Domains]( HPDAQ2/TX Clock Domains.png )
+[HPDAQ2/TX Clock Domains.png](TX Clock Domains)
 一个GTH收发器发送端包含一个TX BUFFER 和一个 TX phase alignment电路，用来解决XCLK和TXUSRCLK两个时钟域的相位差。TX phase alignment电路是用于当TX buffer被旁路的情况。所有发送的数据通路必须使用TX buffer或TX phase alignment电路。 
 ### 5）串行化输出接口：
 由于Rocket IO将参考时钟完成20倍频作为自身的工作时钟，因此数据需要经过并串转换后，才能通过TXP和TXN这一对差分端口发送出去，其中时隙0发送第一个比特，时隙19发送最后一个比特。TXP和TXN的电气连接特性是配置可改变的，可通过发送端的控制输入信号TXPOLARITY来实现。如果PCB上连线接反的话，可通过对TXPOLARITY信号的编程来修正。
