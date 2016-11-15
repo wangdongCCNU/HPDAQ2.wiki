@@ -27,6 +27,9 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 > Static or dynamic selection of the reference clock for the QPLL or CPLL.
 
 对于一个Quad,每个Quad有两个外部差分参考时钟源,其中一个Quad的时钟结构如图.
+
+[一个Quad结构]( HPDAQ2/一个Quad结构.png )
+
 其中红色方框部分是两个差分参考时钟输入.外部参考时钟的输入需经过IBUFDS_GTE2 primitive之后才能使用.绿框部分是从上或者下面的Quad的参考时钟的到的.参考时钟源经过一个distribution之后,进入QPLL,CPLL.对于一个GTH Channel来说,可以选择QPLL(线速率更高)或者CPLL.二者的区别是支持的线速率不同.QPLL和CPLL的详细结构如图.QPLLREFCLKSEL port用于多个参考时钟源.通常是用一路参考时钟.CPLL类似.
 外部参考时钟模型如图所示.每个Quad有两个差分参考时钟输入可以连接外部时钟源.可以选择输入到GTXE2_COMMON/GTHE2_COMMON或者GTXE2_CHANNEL/GTHE2_CHANNEL primitive.
 
@@ -34,7 +37,8 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 ## （2）时钟和数据恢复器（CDR）：
 CDR电路位于接收端，它从GTH收发器输入数据流提取恢复时钟和数据。GTH收发器采用phase rotator CDR结构。外部数据进来之后经过均衡器，紧接着均衡器出来的数据就进入时钟数据恢复电路。
 从DFE进来的数据分别被边缘采样器和数据采样器捕获，然后CDR状态机根据两者决定数据流的相位（检测该数据与PLL时钟的关系）并反馈控制相位内插器（PI phase interpolation），当数据采样器的位置位于眼图中央的时候边缘采样器锁定到数据流的传输域。其中CPLL或者QPLL为相位内插器提供基础时钟，使CDR状态机能很好进行相位控制。
-[ HPDAQ2/CDR Detail.png](CDR Detail)
+
+[CDR Detail]( HPDAQ2/CDR Detail.png)
 
 如果没有数据存在，时钟数据恢复器（CDR）电路会自动锁相到参考时钟上。如果有数据，则恢复电路会自动同步锁相到输入数据上。
 ## （3）发送器：
@@ -45,9 +49,8 @@ FPGA TX接口是数据从FPGA传到GTH的接口。在TXUSRCLK2时钟的上升沿
 FPGA TX interface 有两个并行时钟：TXUSRCLK和TXUSRCLK2。TXUSRCLK是GTH中PCS逻辑的内部时钟TXUSRCLK （is the internal clock for the PCS logic in the GTX/GTH transceiver transmitter）.TXUSRCLK需要的速率取决于GTHE2_CHANNEL的datapath width和GTH发送器中发送端的line rate。TXUSRCLK rate=Line Rate/Datapath Width.
 TXUSRCLK2是所有进入TX的信号的主同步时钟（main synchronization clock）。大多数信号进入发送端，在TXUSRCLK2的上升沿采样。TXUSRCLK2和TXUSRCLK有固定的关系，这个数值关系取决于TX_DATA_WIDTH 和TX_INT_DATAWIDTH的设置.
 
-![TXUSRCLK2和TXUSRCLK的关系](https://github.com/wangdongCCNU/HPDAQ2/pull/1/files#diff-437a05a485512fc5c1874c99ae12ddd0)
+[TXUSRCLK2和TXUSRCLK的关系]( HPDAQ2/TXUSRCLK2和TXUSRCLK关系.png )
 
-  TXUSRCLK和TXUSRCLK2关系
 TXUSRCLK和TXUSRCLK2必须是上升沿对齐的，偏差越小越好。因此，应该用低偏移时钟源low-skew clock resources（BUFGs和BUFRs）来驱动TXUSRCLK和TXUSRCLK2。
 即使TXUSRCLK、TXUSRCLK2和GTX的参考时钟运行在不同的时钟频率，必须保证三者必须使用同源时钟。也就是说， TXUSRCLK和TXUSRCLK2必须是参考时钟的分频或者倍频。
 ### 2）8B/10B编码器：
@@ -68,7 +71,7 @@ TXUSRCLK和TXUSRCLK2必须是上升沿对齐的，偏差越小越好。因此，
 
 发送端FIFO 连接着两个clock domain XCLK和TXUSRCLK，发送端的PCS子层内部包含两个clock domain。为了传输数据 XCLK和TXUSRCLK的速率必须是匹配的，相位差也要消除。 
 
-[HPDAQ2/TX Clock Domains.png](TX Clock Domains)
+[TX Clock Domains](HPDAQ2/TX Clock Domains.png)
 
 一个GTH收发器发送端包含一个TX BUFFER 和一个 TX phase alignment电路，用来解决XCLK和TXUSRCLK两个时钟域的相位差。TX phase alignment电路是用于当TX buffer被旁路的情况。所有发送的数据通路必须使用TX buffer或TX phase alignment电路。 
 ### 5）串行化输出接口：
@@ -102,4 +105,5 @@ Rocket I/O收发器支持固定的32比特CRC校验算法，其编码公式为�
 Rocket I/O模块的复位引脚分为发送复位和接收复位两部分。由于DCM在输出时钟锁定之前处于不稳定状态，不能用作内部逻辑电路时钟，所以要在DCM模块锁定后，再经过适当延迟才能将片内逻辑复位。 发送部分的复位主要包括TXPMARESET和TXPCSRESET，接收部分的复位主要包括RXPMARESET 和RXPCSRESET。TXPMARESET复位用于复位PMA和重新初始化PMA 功能。其引脚电平为高时，复位PLL控制逻辑和内部的PMA分频器，同时也使发送器PLL LOCK信号为低并且迫使TX PLL进行校验。TXPMARESET引脚的高电平至少要持续3个USRCLK时钟周期。当TXPCSRESET引脚电平为高时，TX PCS模块被复位。TX PCS模块包括：TX Fabric接口，8B/10B编码器，10GBASER编码器，TX缓冲器，64B/66B扰码器和10GBASER自适应同步器。TXPCSRESET复位与TXPMARESET 复位是相互独立，互不影响的。Rocket I/O模块要求复位输入至少保持两个USRCLK时钟周期，才能完成FIFO的初始化。 
 
 ## 参考文献：
-[http://china.xilinx.com/support/documentation/user_guides/ug476_7Series_Transceivers.pdf](7 Series FPGAs  GTX/GTH Transceivers User Guide)
+1. [7 Series FPGAs GTX/GTH Transceivers User Guide](http://china.xilinx.com/support/documentation/user_guides/ug476_7Series_Transceivers.pdf)
+2. [8B /10B编码器的设计及实现](http://xueshu.baidu.com/s?wd=paperuri%3A%28aec7b63b249e190f0bd74401bcd564cd%29&filter=sc_long_sign&tn=SE_xueshusource_2kduw22v&sc_vurl=http%3A%2F%2Fwww.cnki.com.cn%2FArticle%2FCJFDTotal-DATE200506005.htm&ie=utf-8&sc_us=6262757537465657437)
