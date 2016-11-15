@@ -28,7 +28,7 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 
 对于一个Quad,每个Quad有两个外部差分参考时钟源,其中一个Quad的时钟结构如图.
 
-[一个Quad结构]( HPDAQ2/一个Quad结构.png )
+[一个Quad结构](https://github.com/wangdongCCNU/HPDAQ2/blob/GTH_PICTURE/%E4%B8%80%E4%B8%AAQuad%E7%BB%93%E6%9E%84.png)
 
 其中红色方框部分是两个差分参考时钟输入.外部参考时钟的输入需经过IBUFDS_GTE2 primitive之后才能使用.绿框部分是从上或者下面的Quad的参考时钟的到的.参考时钟源经过一个distribution之后,进入QPLL,CPLL.对于一个GTH Channel来说,可以选择QPLL(线速率更高)或者CPLL.二者的区别是支持的线速率不同.QPLL和CPLL的详细结构如图.QPLLREFCLKSEL port用于多个参考时钟源.通常是用一路参考时钟.CPLL类似.
 外部参考时钟模型如图所示.每个Quad有两个差分参考时钟输入可以连接外部时钟源.可以选择输入到GTXE2_COMMON/GTHE2_COMMON或者GTXE2_CHANNEL/GTHE2_CHANNEL primitive.
@@ -38,7 +38,7 @@ PCS子层负责8B/10B编码解码和CRC校验，并集成了负责channel绑定�
 CDR电路位于接收端，它从GTH收发器输入数据流提取恢复时钟和数据。GTH收发器采用phase rotator CDR结构。外部数据进来之后经过均衡器，紧接着均衡器出来的数据就进入时钟数据恢复电路。
 从DFE进来的数据分别被边缘采样器和数据采样器捕获，然后CDR状态机根据两者决定数据流的相位（检测该数据与PLL时钟的关系）并反馈控制相位内插器（PI phase interpolation），当数据采样器的位置位于眼图中央的时候边缘采样器锁定到数据流的传输域。其中CPLL或者QPLL为相位内插器提供基础时钟，使CDR状态机能很好进行相位控制。
 
-[CDR Detail]( HPDAQ2/CDR Detail.png)
+[CDR Detail]( https://github.com/wangdongCCNU/HPDAQ2/blob/GTH_PICTURE/CDR%20Detail.png)
 
 如果没有数据存在，时钟数据恢复器（CDR）电路会自动锁相到参考时钟上。如果有数据，则恢复电路会自动同步锁相到输入数据上。
 ## （3）发送器：
@@ -49,7 +49,7 @@ FPGA TX接口是数据从FPGA传到GTH的接口。在TXUSRCLK2时钟的上升沿
 FPGA TX interface 有两个并行时钟：TXUSRCLK和TXUSRCLK2。TXUSRCLK是GTH中PCS逻辑的内部时钟TXUSRCLK （is the internal clock for the PCS logic in the GTX/GTH transceiver transmitter）.TXUSRCLK需要的速率取决于GTHE2_CHANNEL的datapath width和GTH发送器中发送端的line rate。TXUSRCLK rate=Line Rate/Datapath Width.
 TXUSRCLK2是所有进入TX的信号的主同步时钟（main synchronization clock）。大多数信号进入发送端，在TXUSRCLK2的上升沿采样。TXUSRCLK2和TXUSRCLK有固定的关系，这个数值关系取决于TX_DATA_WIDTH 和TX_INT_DATAWIDTH的设置.
 
-[TXUSRCLK2和TXUSRCLK的关系]( HPDAQ2/TXUSRCLK2和TXUSRCLK关系.png )
+[TXUSRCLK2和TXUSRCLK的关系](https://github.com/wangdongCCNU/HPDAQ2/blob/GTH_PICTURE/TXUSRCLK2%E5%92%8CTXUSRCLK%E5%85%B3%E7%B3%BB.png)
 
 TXUSRCLK和TXUSRCLK2必须是上升沿对齐的，偏差越小越好。因此，应该用低偏移时钟源low-skew clock resources（BUFGs和BUFRs）来驱动TXUSRCLK和TXUSRCLK2。
 即使TXUSRCLK、TXUSRCLK2和GTX的参考时钟运行在不同的时钟频率，必须保证三者必须使用同源时钟。也就是说， TXUSRCLK和TXUSRCLK2必须是参考时钟的分频或者倍频。
