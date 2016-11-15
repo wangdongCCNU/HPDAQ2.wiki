@@ -71,7 +71,7 @@ TXUSRCLK和TXUSRCLK2必须是上升沿对齐的，偏差越小越好。因此，
 
 发送端FIFO 连接着两个clock domain XCLK和TXUSRCLK，发送端的PCS子层内部包含两个clock domain。为了传输数据 XCLK和TXUSRCLK的速率必须是匹配的，相位差也要消除。 
 
-[TX Clock Domains](HPDAQ2/TX Clock Domains.png)
+[TX Clock Domains](https://github.com/wangdongCCNU/HPDAQ2/blob/GTH_PICTURE/TX%20Clock%20Domains.png)
 
 一个GTH收发器发送端包含一个TX BUFFER 和一个 TX phase alignment电路，用来解决XCLK和TXUSRCLK两个时钟域的相位差。TX phase alignment电路是用于当TX buffer被旁路的情况。所有发送的数据通路必须使用TX buffer或TX phase alignment电路。 
 ### 5）串行化输出接口：
