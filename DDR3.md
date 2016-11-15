@@ -38,3 +38,11 @@ C，若 (app-wdf-rdy == 0) ,返回START状态。
 - 刚开始生成IP核时，只是对引脚做了一些约束，没有对时序，布局布线做约束。导致生成的IP核初始化引脚一直拉不高。后来把xilinx mig提供的xdc文件导入生成的IP核中，通过了综合，实现以及比特流生成。初始化引脚也拉高了，IP核能够正常工作。不过现在依旧有一些疑惑，写的时序还有一些问题，每次要读写的时候app_rdy引脚提前就拉低，然后拉高，错过了时序，导致数据没办法读写。下一步是想办法修改状态机控制，使得整个控制过程满足时序要求，能够满足时序要求，能够正常读写。
 
 - [sequence chart](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/DDR3_P5.png) 
+
+###6.Signal app-rdy have problem
+
+- 当我单独只给使能app-en信号时，通过DDR3 IP核中的Memory Control输出的app-rdy信号会一直跳，具体表现为拉高一段时间后app-rdy会突然拉低两次，然后又恢复高电平。以下是具体的ILA采集到的时序图
+。
+
+-  [sequence chart](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/DDR3_P6.png)
+ 
