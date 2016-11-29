@@ -45,4 +45,31 @@ C，若 (app-wdf-rdy == 0) ,返回START状态。
 。
 
 -  [sequence chart](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/DDR3_P6.png)
- 
+
+###7.example simulation
+- 一、搭建仿真平台：
+- 1.利用vivado平台生成DDR3的IP核。
+- 2.添加顶层文件(example-top文件)，以及traffic_gen文件（进行流量测试，对DDR3进行读写操作）。
+- 3.在仿真目录sim下添加仿真文件(sim-tb-top文件)、DDR3仿真模型(ddr3-model.sv)以及仿真参数文件（ddr3-model-parameters.vh）
+- 4.检查仿真文件的参数配置。由于各模块参数是可以传递的，在实例化时，修改sim-tb-top文件的参数可以将修改的参数应用于底层文件中。
+
+- 二、控制原理：
+- 通过分析代码和观察时序，可以看到DDR3器件的的控制主要由{cs-n，ras-n，cas-n，we-n}的组合来实现。
+- 通过不同组合，会产生下面几种控制命令：
+- LOAD-MODE = 4'b0000（加载模式）
+- REFRESH = 4'b0001（刷新） （分为自刷新和自动刷新）
+- PRECHARGE = 4'b0010 (预充电)
+- ACTIVATE = 4'b0011（激活命令）
+- WRITE = 4'b0100（写命令）
+- READ = 4'b0101（读命令）
+- ZQ = 4'b0110（校准命令）
+- NOP = 4'b0111（空命令）
+- PWR-DOWN = 4'b1000(掉电命令)
+- SELF-REF = 4'b1001（自刷新）
+
+- 三、时序分析：
+- 仿真运行55292.5ns时，仿真初始化完成，接下来，我们可以根据上面的控制命令，由traffic_gen.v文件对DDR3进行相应的读写操作。
+- 简要的时序分析：
+- 1.[写时序](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/写时序（一个时钟周期写入64bit数据，地址加8）.png)：当控制命令为WRITE(即0100时)，会对DDR3进行写操作，一次命令会读写一次数据（64bit），可以连续读写，下一次操作时，地址加八。
+- 2.实际读写中，要不断进行预充电，激活命令。[预充电后，大概延迟三个半时钟周期，进行激活操作](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/预充电后要进行激活操作，大概延迟三个半时钟周期.png)，[激活后，延迟三个时钟周期，可以激活写命令](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/激活后延迟大概三个时钟周期，可以激活写命令，写数据.png)。
+- 3.[连续读操作](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/连续读操作时序.jpg)：连续八次读操作之后，进行预充电，激活操作，继续重复读取数据。 
