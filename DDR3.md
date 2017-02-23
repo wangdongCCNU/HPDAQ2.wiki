@@ -73,7 +73,9 @@ C，若 (app-wdf-rdy == 0) ,返回START状态。
 - 1.[写时序](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/写时序（一个时钟周期写入64bit数据，地址加8）.png)：当控制命令为WRITE(即0100时)，会对DDR3进行写操作，一次命令会读写一次数据（64bit），可以连续读写，下一次操作时，地址加八。
 - 2.实际读写中，要不断进行预充电，激活命令。[预充电后，大概延迟三个半时钟周期，进行激活操作](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/预充电后要进行激活操作，大概延迟三个半时钟周期.png)，[激活后，延迟三个时钟周期，可以激活写命令](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/激活后延迟大概三个时钟周期，可以激活写命令，写数据.png)。
 - 3.[连续读操作](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/连续读操作时序.jpg)：连续八次读操作之后，进行预充电，激活操作，继续重复读取数据。 
+
 ###8.遇到的问题
+
 - 1.重新生成ip核，不用原来的程序，对ip核例化，添加自己的测试代码，用向导添加ila后，约束通不过，取消掉ila后，编译正常，怀疑是添加ila的问题，后来发现是init-calib-complete信号的约束问题，修改约束后，时序通过。
 - 2.测试app-rdy信号，不对ip核进行读写操作，仅对app-rdy信号进行测试，发现app-rdy信号有周期性的跳变，从ila获取的时序图，测出app-rdy信号的[周期正好是200ns](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/app_rdy%E5%91%A8%E6%9C%9F.png)。
 - 3.有一个疑问，就是app-rdy信号有时候会有不正常的跳变，不清楚是什么[原因](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/app_rdy.png)。
