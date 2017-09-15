@@ -28,10 +28,10 @@
 **<p align="center">ddr4_ip</p>**
 ![Ultrascale结构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/Ultrascale结构.png)
 **<p align="center">Ultrascale结构</p>**
-**bank65包含多功能配置引脚，bank0包含专业配置引脚。**
-- CFG: Configuration block配置块
-- SYSMON/CFG: Block shared between SYSMON and configuration系统监视器和配置共享块
-- PCIe: Integrated block for PCIe   PCIe集成块
+# **bank65包含多功能配置引脚，bank0包含专业配置引脚。**
+### - CFG: Configuration block配置块
+### - SYSMON/CFG: Block shared between SYSMON and configuration系统监视器和配置共享块
+### - PCIe: Integrated block for PCIe   PCIe集成块
 ![XCKU025架构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/XCKU025架构.png)
 **<p align="center">XCKU025架构</p>**
 ![KCU105架构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/KCU105架构.png)
