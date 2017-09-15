@@ -40,4 +40,4 @@
 - 256 Mb x 16 DDR4 SDRAM需要的IO：DDR4_DQ x 16 + DDR4_DQS x 4 + DDR4_DM x 2 + DDR4_A x 17 + DDR4_BA x 2 + DDR4_BG + DDR4_ACT_B + DDR4_TEN + DDR4_ALERT_B + DDR4_PAR + DDR4_ODT + DDR4_CS_B + DDR4_CKE + DDR4_RESET_B + DDR4_CK_T + DDR4_CK_C = 22 + 30
 - DDR4可以复用的引脚为：DDR4_DQ x 16 + DDR4_DQS x 4 + DDR4_DM x 2 = 22
 - 四片DDR4需要的引脚总数为：22 x 4 + 30 = 112（ultrascale每个bank52个IO，至少需要三个bank）
-- XCKU025的GTH在224,225和226三个bank上，每个bank有四组GTH收发器，总共是12个GTH模块，每个收发器的收和发都是差分传输，四个引脚。
+- XCKU025的GTH在224,225和226三个bank上，每个bank有四组GTH收发器，总共是12个GTH模块，每个GTH收发器的收和发都是差分传输，四个引脚。
