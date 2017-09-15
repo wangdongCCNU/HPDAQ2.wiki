@@ -26,3 +26,9 @@
 ![ddr4_ip](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/ddr4_ip.png)
 ![ddr4_ip](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/ddr4_ip%20(2).png)
 **<p align="center">ddr4_ip</p>**
+![Ultrascale结构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/Ultrascale结构.png)
+**<p align="center">Ultrascale结构</p>**
+![XCKU025架构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/XCKU025架构.png)
+**<p align="center">XCKU025架构</p>**
+![KCU105架构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/KCU105架构.png)
+**<p align="center">KCU105架构</p>**
