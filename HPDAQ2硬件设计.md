@@ -36,4 +36,7 @@
 **<p align="center">XCKU025架构</p>**
 ![KCU105架构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/KCU105架构.png)
 **<p align="center">KCU105架构</p>**
-**器件选型：** FPGA采用xilinx的xcku025，DDR4采用Micron的MT40A256M16GE
+### **器件选型：** FPGA采用xilinx的xcku025，DDR4采用Micron的MT40A256M16GE
+- 256 Mb x 16 DDR4 SDRAM需要的IO：DDR4_DQ x 16 + DDR4_DQS x 4 + DDR4_DM x 2 + DDR4_A x 17 + DDR4_BA x 2 + DDR4_BG + DDR4_ACT_B + DDR4_TEN + DDR4_ALERT_B + DDR4_PAR + DDR4_ODT + DDR4_CS_B + DDR4_CKE + DDR4_RESET_B + DDR4_CK_T + DDR4_CK_C = 22 + 30
+- DDR4可以复用的引脚为：DDR4_DQ x 16 + DDR4_DQS x 4 + DDR4_DM x 2 = 22
+- 四片DDR4需要的引脚总数为：22 x 4 + 30 = 112（ultrascale每个bank52个IO，至少需要三个bank）
