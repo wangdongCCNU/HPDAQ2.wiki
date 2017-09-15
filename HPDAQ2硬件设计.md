@@ -32,3 +32,4 @@
 **<p align="center">XCKU025架构</p>**
 ![KCU105架构](https://github.com/wangdongCCNU/HPDAQ2/blob/master/DDR3_PICTURE/KCU105架构.png)
 **<p align="center">KCU105架构</p>**
+**器件选型：**FPGA采用xilinx的xcku025，DDR4采用Micron的MT40A256M16GE
