@@ -7,3 +7,7 @@
 6. MGTAVCC
 7. MGTAVTT
 8. MGTVCCAUX
+## FPGA各bank电源
+1. bank0  （VCC1V8_FPGA）主要是配置SPI和JTAG
+2. bank44,45,46 （VCC1V2_FPGA）主要控制DDR4
+3. bank64,65,66 （）FMC 
