@@ -1,3 +1,9 @@
-# fpga
-## fpga
-### fpga
+## FPGA内部电源
+1. VCCINT
+2. VCCINT_IO
+3. VCCAUX
+4. VCCAUX
+5. VCCBRAM
+6. MGTAVCC
+7. MGTAVTT
+8. MGTVCCAUX
