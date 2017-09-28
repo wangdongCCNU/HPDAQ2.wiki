@@ -1,4 +1,5 @@
 ## FPGA内部电源
+|  电源信号  |     电流电压             |    器件         |
 |------------|--------------------------|-----------------|
 | VCCINT     | (VCCINT_FPGA 0.95V 40A)  | DC-DC:PTH12030L |
 | VCCINT_IO  | (VCCINT_FPGA)            | 接VCCINT        |
