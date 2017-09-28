@@ -3,7 +3,7 @@
 |------------|--------------------------|-----------------|
 | VCCINT     | (VCCINT_FPGA 0.95V 40A)  | DC-DC:PTH12030L |
 | VCCINT_IO  | (VCCINT_FPGA)            | 接VCCINT        |
-| VCCAUX     | (VCCAUX_FPGA 1.8V 5A)    | DC-DC:PTH12030L | 
+| VCCAUX     | (VCCAUX_FPGA 1.8V 5A)    | DC-DC:PTH12030W | 
 | VCCAUX_IO  | (VCCAUX_FPGA 1.8V 5A)    | 接VCCAUX        |
 | VCCBRAM    | (VCCBRAM_FPGA 0.95V 5A)  | 接VCCINT        |
 | MGTAVCC    | (MGTAVCC_FPGA 1V 5A)     |                 |
