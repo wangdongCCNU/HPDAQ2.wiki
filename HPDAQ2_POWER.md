@@ -1,9 +1,9 @@
 ## FPGA内部电源
 |  电源信号  |     电流电压             |    器件         |
 |------------|--------------------------|-----------------|
-| VCCINT     | (VCCINT_FPGA 0.95V 40A)  | DC-DC:PTH12030L |
+| VCCINT     | (VCCINT_FPGA 0.95V 40A)  | DC-DC:PTH12030L(最大26A输出) |
 | VCCINT_IO  | (VCCINT_FPGA)            | 接VCCINT        |
-| VCCAUX     | (VCCAUX_FPGA 1.8V 5A)    | DC-DC:PTH12030W | 
+| VCCAUX     | (VCCAUX_FPGA 1.8V 5A)    | DC-DC:PTH08T220W(最大16A输出) | 
 | VCCAUX_IO  | (VCCAUX_FPGA 1.8V 5A)    | 接VCCAUX        |
 | VCCBRAM    | (VCCBRAM_FPGA 0.95V 5A)  | 接VCCINT        |
 | MGTAVCC    | (MGTAVCC_FPGA 1V 5A)     |                 |
